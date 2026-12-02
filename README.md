@@ -23,9 +23,9 @@
 **RimMind-Actions** translates high-level AI tactical and colony-building intents into robust, multi-step game actions called **Composite Mechanisms**. When facing sudden crises or executing long-running colony projects, colonists autonomously execute and poll composite workflows to completion.
 
 ### Key Highlights
-- **11 Built-in Composite Tools**:
+- **12 Built-in Composite Tools**:
   - **Emergency & Survival**: `actions.stabilize_rest`, `actions.emergency_flee`, `actions.eat_and_recreation`, `actions.triage_patient`, `actions_manage_equipment`
-  - **Construction & Spatial Query**: `actions_place_blueprint`, `actions_plan_room_project`, `actions_query_buildable_structures`
+  - **Construction & Spatial Query**: `actions_place_blueprint`, `actions_plan_room_project`, `actions_query_buildable_structures`, `actions_inspect_map_view`
   - **Production, Zones & Resources**: `actions_designate_resources`, `actions_add_worktable_bill`, `actions_manage_zone`
 - **`ConstructionIntentChainer` & Spatial Solver**: Evaluates room topology, peer clustering, and interaction cells via `ColonySpatialClusterSolver`, then attaches continuous `Blueprint_Build` -> `Frame` construction leases through `RimMindAPI.Agent.StartIntentSession`.
 - **`ActionPermissionGuard` & `ResourceSafetyGuard`**: Enforces active spawned colonist eligibility, tri-state autonomy permissions, stuffed and fixed material reserve checks, and concurrent blueprint caps before mutating map state.

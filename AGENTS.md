@@ -6,7 +6,7 @@
 
 H2 阶段后，24 个内置动作已全部迁移至 Core Mechanism 系统。本模组的职责是：
 - 提供 `CompositeToolCallBase` 抽象基类（懒加载缓存 `ToolDefinition`、共享 JSON 辅助方法、殖民者权限校验 + 原子调用编排）
-- 实现 11 个高层组合动作与查询工具（求生调度、蓝图施工、房间规划、资源标记、工作台清单、区域管理、装备穿戴与可建结构查询）
+- 实现 12 个高层组合动作与查询工具（求生调度、蓝图施工、房间规划、资源标记、工作台清单、区域管理、装备穿戴、可建结构查询与地图视觉巡检）
 - 通过 `ActionPermissionGuard`、`ResourceSafetyGuard` 与 `ResourceSafetyPolicy` 执行三态自治权限校验与殖民地资源熔断保护
 - 通过 `CompositeToolRegistrar` 反射自动发现并注册所有组合工具
 
@@ -41,7 +41,8 @@ Source/
 │   ├── AddWorktableBillCompositeTool.cs              组合工具：工作台生产清单创建、防重与动态生存配方判定
 │   ├── ManageZoneCompositeTool.cs                    组合工具：肥力评估与种植区/储物区自动划定
 │   ├── ManageEquipmentCompositeTool.cs               组合工具：严寒/酷热/威胁下自主穿戴保暖或防具装备
-│   └── QueryBuildableStructuresCompositeTool.cs      组合查询：动态发现已解锁建筑、空间图与动态基建瓶颈检测
+│   ├── QueryBuildableStructuresCompositeTool.cs      组合查询：动态发现已解锁建筑、空间图与动态基建瓶颈检测
+│   └── InspectMapViewCompositeTool.cs                组合查询：渲染带坐标/图例/农田/储物区与 Set-of-Mark 候选点的俯视 PNG 地图与 ASCII 回退
 ├── Debug/
 │   └── ActionsBehaviorAutotestSuite.cs               游戏内组合工具行为自测套件
 ├── Policies/
@@ -53,6 +54,8 @@ Source/
     ├── SpatialGridModels.cs                          空间快照、房间摘要与候选评分数据模型
     ├── SpatialBuildingClassifier.cs                  委托 BuildableStructureCatalogPolicy 的空间语义分类器
     ├── SpatialAsciiRenderer.cs                       紧凑 ASCII 基地拓扑渲染器
+    ├── SpatialVisualMapRenderer.cs                   纯 C# 俯视 PNG 地图与 Set-of-Mark 标注渲染器
+    ├── VisualCandidateCache.cs                       有界按 tick 过期的视觉选址候选点缓存
     ├── ColonySpatialClusterSolver.cs                 房间亲和度、同类聚簇与交互格选址求解器
     └── MapSpatialSnapshotBuilder.cs                  实时地图空间拓扑快照构造器
 ```
@@ -101,6 +104,7 @@ public sealed class MyCompositeTool : CompositeToolCallBase { ... }
 | `actions_manage_zone` | `ManageZoneCompositeTool` | `Zone_Growing`, `Zone_Stockpile` | 评估土壤肥力与平整度，自动划定种植区或储物区 |
 | `actions_manage_equipment` | `ManageEquipmentCompositeTool` | `JobDefOf.Wear`, `ApparelUtility` | 根据气温与威胁自主指派小人穿戴御寒衣物或防弹护甲 |
 | `actions_query_buildable_structures` | `QueryBuildableStructuresCompositeTool` | `DefDatabase<ThingDef>`, `ResourceSafetyGuard` | 查询已解锁可建建筑、材料消耗、库存余量与当前基建瓶颈 |
+| `actions_inspect_map_view` | `InspectMapViewCompositeTool` | `SpatialVisualMapRenderer`, `VisualCandidateCache` | 渲染带坐标、图例、农田/储物区与 Set-of-Mark 候选点 `[1]..[6]` 的俯视 PNG 地图及 ASCII 回退 |
 
 ## 代码约定
 
