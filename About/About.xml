@@ -25,7 +25,7 @@ RimMind is an enterprise-grade, AI-powered RimWorld mod suite. Integrated with L
 [table]
 [tr][th]Mod[/th][th]Responsibility[/th][th]Dependencies[/th][th]GitHub[/th][/tr]
 [tr][td]RimMind-Core[/td][td]LLM runtime, 4-Zone context engine, async queue, ToolCall registry &amp; F8 Hub[/td][td]Harmony[/td][td][url=https://github.com/RimWorld-RimMind-Mod/RimWorld-RimMind-Mod-Core]Link[/url][/td][/tr]
-[tr][td][b]RimMind-Actions[/b][/td][td]11 composite ToolCall mechanisms, spatial construction &amp; tactical survival[/td][td]Core[/td][td][url=https://github.com/RimWorld-RimMind-Mod/RimWorld-RimMind-Mod-Actions]Link[/url][/td][/tr]
+[tr][td][b]RimMind-Actions[/b][/td][td]12 composite ToolCall mechanisms, spatial construction &amp; tactical survival[/td][td]Core[/td][td][url=https://github.com/RimWorld-RimMind-Mod/RimWorld-RimMind-Mod-Actions]Link[/url][/td][/tr]
 [tr][td]RimMind-Advisor[/td][td]Colonist self-reflective advice cards, 5-domain autonomy &amp; player approval[/td][td]Core (optional: Actions)[/td][td][url=https://github.com/RimWorld-RimMind-Mod/RimWorld-RimMind-Mod-Advisor]Link[/url][/td][/tr]
 [tr][td]RimMind-Dialogue[/td][td]Contextual spoken dialogue via express_dialogue ToolCall &amp; speech bubbles[/td][td]Core[/td][td][url=https://github.com/RimWorld-RimMind-Mod/RimWorld-RimMind-Mod-Dialogue]Link[/url][/td][/tr]
 [tr][td]RimMind-Memory[/td][td]3-Tier cognitive memory hierarchy, work aggregation &amp; temporal decay[/td][td]Core[/td][td][url=https://github.com/RimWorld-RimMind-Mod/RimWorld-RimMind-Mod-Memory]Link[/url][/td][/tr]
@@ -46,7 +46,7 @@ RimMind is an enterprise-grade, AI-powered RimWorld mod suite. Integrated with L
 
 [h2]Core Features[/h2]
 [list]
-[*][b]11 Built-In Composite Tools[/b] - High-level orchestrated tools covering emergency survival, spatial construction, resource designation, worktable bills, zones, equipment, and dynamic structure queries.
+[*][b]12 Built-In Composite Tools[/b] - High-level orchestrated tools covering emergency survival, spatial construction, resource designation, worktable bills, zones, equipment, visual map inspection, and dynamic structure queries.
 [*][b]ConstructionIntentChainer &amp; Spatial Placement[/b] - Scores candidate cells using room roles, wall adjacency, and footprints, then attaches continuous [code]Blueprint_Build[/code] to [code]Frame[/code] construction leases via [code]RimMindAPI.Agent.StartIntentSession[/code].
 [*][b]ActionPermissionGuard &amp; ResourceSafetyGuard[/b] - Validates active spawned colonist eligibility, tri-state autonomy permissions, fixed and stuffed material costs, and concurrent blueprint caps before mutating map state.
 [*][b]Self-Describing Tool Manifests[/b] - Every tool declares explicit autonomy domains, risk levels, scopes, and aliases through [code]ToolManifest[/code] and [code]IToolPolicyClassifier[/code].
@@ -57,7 +57,7 @@ RimMind is an enterprise-grade, AI-powered RimWorld mod suite. Integrated with L
 [table]
 [tr][th]Category[/th][th]Composite Tools[/th][/tr]
 [tr][td]Emergency &amp; Survival[/td][td]actions.stabilize_rest, actions.emergency_flee, actions.eat_and_recreation, actions.triage_patient, actions_manage_equipment[/td][/tr]
-[tr][td]Construction &amp; Spatial Query[/td][td]actions_place_blueprint, actions_plan_room_project, actions_query_buildable_structures[/td][/tr]
+[tr][td]Construction &amp; Spatial Query[/td][td]actions_place_blueprint, actions_plan_room_project, actions_query_buildable_structures, actions_inspect_map_view[/td][/tr]
 [tr][td]Production, Zones &amp; Resources[/td][td]actions_designate_resources, actions_add_worktable_bill, actions_manage_zone[/td][/tr]
 [/table]
 
@@ -68,12 +68,12 @@ RimMind is an enterprise-grade, AI-powered RimWorld mod suite. Integrated with L
 [tr][td]ResourceMarking[/td][td]Medium[/td][td]actions_designate_resources, actions_manage_zone[/td][/tr]
 [tr][td]WorktableBills[/td][td]Medium[/td][td]actions_add_worktable_bill (non-survival crafting)[/td][/tr]
 [tr][td]BlueprintPlacement[/td][td]Medium[/td][td]actions_place_blueprint, actions_plan_room_project[/td][/tr]
-[tr][td]Read-Only Query[/td][td]Low[/td][td]actions_query_buildable_structures[/td][/tr]
+[tr][td]Read-Only Query[/td][td]Low[/td][td]actions_query_buildable_structures, actions_inspect_map_view[/td][/tr]
 [/table]
 
 [h2]Frequently Asked Questions[/h2]
 [b]Q: Can RimMind-Actions be used standalone?[/b]
-A: Actions registers 11 composite tools into [code]RimMind-Core[/code]. Pair it with [code]RimMind-Advisor[/code] so AI colonists can autonomously propose and execute these tools.
+A: Actions registers 12 composite tools into [code]RimMind-Core[/code]. Pair it with [code]RimMind-Advisor[/code] so AI colonists can autonomously propose and execute these tools.
 
 [b]Q: Will AI colonists waste scarce resources on blueprints?[/b]
 A: No. [code]ResourceSafetyGuard[/code] verifies both stuffed and fixed material requirements against colony reserves and caps concurrent active blueprints before placing any blueprint.</description>

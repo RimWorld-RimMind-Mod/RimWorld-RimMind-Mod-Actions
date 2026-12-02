@@ -23,9 +23,9 @@
 **RimMind-Actions** 负责将大语言模型产生的高级战术与建设意图转化为稳健的多步骤游戏机制动作（**Composite Mechanisms**）。无论是面临战地重伤失血、突发险情，还是执行房间建造与农耕生产，殖民者都能自主发起并持续轮询复合动作直至完工。
 
 ### 核心特性
-- **11 大内置组合工具**：
+- **12 大内置组合工具**：
   - **生存与战地急救**：`actions.stabilize_rest`、`actions.emergency_flee`、`actions.eat_and_recreation`、`actions.triage_patient`、`actions_manage_equipment`
-  - **建筑施工与空间查询**：`actions_place_blueprint`、`actions_plan_room_project`、`actions_query_buildable_structures`
+  - **建筑施工与空间查询**：`actions_place_blueprint`、`actions_plan_room_project`、`actions_query_buildable_structures`、`actions_inspect_map_view`
   - **生产、区域与资源标记**：`actions_designate_resources`、`actions_add_worktable_bill`、`actions_manage_zone`
 - **`ConstructionIntentChainer` 与空间选址求解器**：通过 `ColonySpatialClusterSolver` 综合评估房间拓扑、同类聚簇与交互格，再借由 `RimMindAPI.Agent.StartIntentSession` 挂接 `Blueprint_Build` -> `Frame` 连续运料与施工租约。
 - **`ActionPermissionGuard` 与 `ResourceSafetyGuard` 双重守卫**：严格校验活跃在图殖民者状态、三态自治权限、固定/材质建材储备底线及并发蓝图上限。
