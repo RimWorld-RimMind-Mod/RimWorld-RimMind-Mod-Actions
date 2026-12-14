@@ -9,7 +9,7 @@ namespace RimMind.Actions.Actions
 {
     public sealed class StabilizeRestCompositeTool : CompositeToolCallBase
     {
-        public override string Id => "actions.stabilize_rest";
+        public override string Id => "actions_stabilize_rest";
 
         private static readonly string[] RequiredTools = new[]
         {
@@ -20,7 +20,7 @@ namespace RimMind.Actions.Actions
         private static readonly string[] Aliases = new[]
         {
             "stabilize_rest",
-            "actions_stabilize_rest"
+            "actions.stabilize_rest"
         };
 
         private static readonly string[] SummaryKeys = new[]

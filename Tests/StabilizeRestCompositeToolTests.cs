@@ -37,7 +37,7 @@ namespace RimMind.Actions.Tests
                 new ToolCallArgs
                 {
                     ToolCallId = "parent-1",
-                    ToolName = "actions.stabilize_rest",
+                    ToolName = "actions_stabilize_rest",
                     ArgumentsJson = "{\"pawn_id\":\"bad\"}"
                 },
                 CancellationToken.None);
@@ -63,7 +63,7 @@ namespace RimMind.Actions.Tests
                 new ToolCallArgs
                 {
                     ToolCallId = "parent-2",
-                    ToolName = "actions.stabilize_rest",
+                    ToolName = "actions_stabilize_rest",
                     ArgumentsJson = "{\"pawn_id\":123}",
                     NpcId = "npc-1",
                     TraceId = "trace-1"
@@ -73,7 +73,7 @@ namespace RimMind.Actions.Tests
             Assert.True(result.IsOk);
             Assert.False(result.Value.IsError);
             Assert.Equal("parent-2", result.Value.ToolCallId);
-            Assert.Equal("actions.stabilize_rest", result.Value.ToolName);
+            Assert.Equal("actions_stabilize_rest", result.Value.ToolName);
             Assert.Equal(new[] { "pawn.draft.toggle", "pawn.job.set" }, registry.LookupOrder);
 
             Assert.NotNull(draft.ReceivedArgs);
@@ -109,7 +109,7 @@ namespace RimMind.Actions.Tests
                 new ToolCallArgs
                 {
                     ToolCallId = "parent-3",
-                    ToolName = "actions.stabilize_rest",
+                    ToolName = "actions_stabilize_rest",
                     ArgumentsJson = "{\"pawn_id\":321}"
                 },
                 CancellationToken.None);
@@ -139,7 +139,7 @@ namespace RimMind.Actions.Tests
                 new ToolCallArgs
                 {
                     ToolCallId = "parent-cancel",
-                    ToolName = "actions.stabilize_rest",
+                    ToolName = "actions_stabilize_rest",
                     ArgumentsJson = "{\"pawn_id\":7}"
                 },
                 cts.Token));

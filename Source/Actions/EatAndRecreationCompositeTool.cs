@@ -13,7 +13,7 @@ namespace RimMind.Actions.Actions
     /// </summary>
     public sealed class EatAndRecreationCompositeTool : CompositeToolCallBase
     {
-        public override string Id => "actions.eat_and_recreation";
+        public override string Id => "actions_eat_and_recreation";
 
         private static readonly string[] RequiredTools = new[]
         {
@@ -24,7 +24,7 @@ namespace RimMind.Actions.Actions
         {
             "eat_and_recreation",
             "calm_recreation",
-            "actions_eat_and_recreation",
+            "actions.eat_and_recreation",
             "actions.calm_recreation",
             "actions_calm_recreation"
         };

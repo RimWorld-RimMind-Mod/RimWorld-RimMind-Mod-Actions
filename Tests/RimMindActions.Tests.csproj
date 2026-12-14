@@ -5,7 +5,6 @@
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>RimMind.Actions.Tests</RootNamespace>
     <AssemblyName>RimMindActions.Tests</AssemblyName>
-    <LangVersion>9.0</LangVersion>
     <Nullable>enable</Nullable>
     <DefineConstants>$(DefineConstants);RIMMIND_ACTIONS_TESTS</DefineConstants>
   </PropertyGroup>

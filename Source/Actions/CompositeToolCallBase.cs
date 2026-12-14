@@ -2,7 +2,6 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
-using RimMind.Application.Common.Constants;
 using RimMind.Application.Common.Models.Tools;
 using RimMind.Domain.Agent.Policies;
 using RimMind.Domain.Common;
@@ -19,7 +18,9 @@ namespace RimMind.Actions.Actions
     /// </summary>
     public abstract class CompositeToolCallBase : RimMind.Presentation.Api.CompositeToolCallBase
     {
-        public override string OwnerModId => RimMindOwnerConsts.ActionsModId;
+        public const string ActionsOwnerModId = "RimMindActions";
+
+        public override string OwnerModId => ActionsOwnerModId;
 
 #if RIMMIND_ACTIONS_TESTS
         /// <summary>Test hook replacing the Verse-backed colonist target guard.</summary>

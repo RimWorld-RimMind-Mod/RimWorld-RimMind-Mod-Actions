@@ -35,7 +35,7 @@ namespace RimMind.Actions.Tests
                 new ToolCallArgs
                 {
                     ToolCallId = "parent-triage-1",
-                    ToolName = "actions.triage_patient",
+                    ToolName = "actions_triage_patient",
                     ArgumentsJson = "{\"doctor_id\":10}"
                 },
                 CancellationToken.None);
@@ -61,7 +61,7 @@ namespace RimMind.Actions.Tests
                 new ToolCallArgs
                 {
                     ToolCallId = "parent-triage-2",
-                    ToolName = "actions.triage_patient",
+                    ToolName = "actions_triage_patient",
                     ArgumentsJson = "{\"patient_id\":55,\"doctor_id\":12,\"urgency\":\"Critical\"}"
                 },
                 CancellationToken.None);
@@ -90,7 +90,7 @@ namespace RimMind.Actions.Tests
                 new ToolCallArgs
                 {
                     ToolCallId = "parent-triage-3",
-                    ToolName = "actions.triage_patient",
+                    ToolName = "actions_triage_patient",
                     ArgumentsJson = "{\"patient_id\":55}"
                 },
                 CancellationToken.None);
@@ -118,7 +118,7 @@ namespace RimMind.Actions.Tests
                     new ToolCallArgs
                     {
                         ToolCallId = "parent-triage-guard",
-                        ToolName = "actions.triage_patient",
+                        ToolName = "actions_triage_patient",
                         ArgumentsJson = "{\"patient_id\":55,\"doctor_id\":12}"
                     },
                     CancellationToken.None);
@@ -137,7 +137,7 @@ namespace RimMind.Actions.Tests
         public void Definition_And_RequiredToolIds_AreAccurate()
         {
             var tool = new TriagePatientCompositeTool();
-            Assert.Equal("actions.triage_patient", tool.Id);
+            Assert.Equal("actions_triage_patient", tool.Id);
             Assert.Equal("composite", tool.Definition.Category);
             Assert.Contains("pawn.job.set", tool.RequiredToolIds);
             Assert.DoesNotContain("pawn.thought.add", tool.RequiredToolIds);
