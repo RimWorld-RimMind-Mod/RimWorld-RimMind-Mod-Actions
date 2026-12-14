@@ -8,7 +8,7 @@
 <p>
   <a href="https://rimworldgame.com/"><img src="https://img.shields.io/badge/RimWorld-1.6%20%7C%201.7-brightgreen.svg" alt="RimWorld 1.6 | 1.7"></a>
   <a href="https://github.com/RimWorld-RimMind-Mod/RimWorld-RimMind-Mod-Core"><img src="https://img.shields.io/badge/Dependency-RimMind--Core-blue.svg" alt="Dependency: RimMind-Core"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Unit%20Tests-93%2B%20Passing-success.svg" alt="Unit Tests"></a>
+  <a href="#"><img src="https://img.shields.io/badge/Unit%20Tests-Passing-success.svg" alt="Unit Tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
 </p>
 
@@ -24,7 +24,7 @@
 
 ### Key Highlights
 - **12 Built-in Composite Tools**:
-  - **Emergency & Survival**: `actions.stabilize_rest`, `actions.emergency_flee`, `actions.eat_and_recreation`, `actions.triage_patient`, `actions_manage_equipment`
+  - **Emergency & Survival**: `actions_stabilize_rest`, `actions_emergency_flee`, `actions_eat_and_recreation`, `actions_triage_patient`, `actions_manage_equipment`
   - **Construction & Spatial Query**: `actions_place_blueprint`, `actions_plan_room_project`, `actions_query_buildable_structures`, `actions_inspect_map_view`
   - **Production, Zones & Resources**: `actions_designate_resources`, `actions_add_worktable_bill`, `actions_manage_zone`
 - **`ConstructionIntentChainer` & Spatial Solver**: Evaluates room topology, peer clustering, and interaction cells via `ColonySpatialClusterSolver`, then attaches continuous `Blueprint_Build` -> `Frame` construction leases through `RimMindAPI.Agent.StartIntentSession`.
