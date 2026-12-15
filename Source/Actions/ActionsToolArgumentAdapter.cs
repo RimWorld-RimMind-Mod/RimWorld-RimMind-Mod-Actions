@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using Newtonsoft.Json.Linq;
-using RimMind.Application.Common.Constants;
 using RimMind.Application.Common.Interfaces.Tools;
 using RimMind.Domain.Agent.Modes;
 
@@ -31,7 +30,7 @@ namespace RimMind.Actions.Actions
         };
 
         public string Id => "actions_tool_argument_adapter";
-        public string OwnerModId => RimMindOwnerConsts.ActionsModId;
+        public string OwnerModId => CompositeToolCallBase.ActionsOwnerModId;
 
         public bool CanAdapt(string toolId)
         {

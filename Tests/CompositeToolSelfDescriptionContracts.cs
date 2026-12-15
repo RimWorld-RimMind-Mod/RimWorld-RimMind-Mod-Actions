@@ -39,6 +39,9 @@ namespace RimMind.Actions.Tests
             {
                 registry.Register(tool);
 
+                Assert.StartsWith("actions_", tool.Id, StringComparison.Ordinal);
+                Assert.DoesNotContain(".", tool.Id, StringComparison.Ordinal);
+
                 var manifest = tool.Definition.Manifest;
                 Assert.NotNull(manifest);
                 Assert.Equal("RimMindActions", manifest.OwnerModId);
@@ -79,10 +82,10 @@ namespace RimMind.Actions.Tests
                 .OrderBy(id => id)
                 .ToList();
 
-            Assert.Contains("actions.stabilize_rest", selfTargetedIds);
-            Assert.Contains("actions.eat_and_recreation", selfTargetedIds);
-            Assert.Contains("actions.emergency_flee", selfTargetedIds);
-            Assert.Contains("actions.triage_patient", selfTargetedIds);
+            Assert.Contains("actions_stabilize_rest", selfTargetedIds);
+            Assert.Contains("actions_eat_and_recreation", selfTargetedIds);
+            Assert.Contains("actions_emergency_flee", selfTargetedIds);
+            Assert.Contains("actions_triage_patient", selfTargetedIds);
             Assert.Contains("actions_manage_equipment", selfTargetedIds);
             Assert.DoesNotContain("actions_place_blueprint", selfTargetedIds);
             Assert.DoesNotContain("actions_designate_resources", selfTargetedIds);
@@ -146,6 +149,7 @@ namespace RimMind.Actions.Tests
             var adapter = new ActionsToolArgumentAdapter();
             Assert.True(adapter.CanAdapt("actions_designate_resources"));
             Assert.True(adapter.CanAdapt("designate_map_order"));
+            Assert.True(adapter.CanAdapt("actions_stabilize_rest"));
             Assert.True(adapter.CanAdapt("actions.stabilize_rest"));
             Assert.False(adapter.CanAdapt("actions_place_blueprint"));
 
@@ -172,7 +176,7 @@ namespace RimMind.Actions.Tests
             Assert.Equal("Hunt", huntArgs["designation_type"]?.ToString());
 
             var restArgs = adapter.AdaptArguments(
-                "actions.stabilize_rest",
+                "actions_stabilize_rest",
                 new JObject(),
                 new AgentDecision { ActionIntent = "stabilize_rest", Reason = "Exhausted after raid" },
                 1);

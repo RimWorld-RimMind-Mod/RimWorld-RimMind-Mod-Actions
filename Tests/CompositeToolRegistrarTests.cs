@@ -34,7 +34,7 @@ namespace RimMind.Actions.Tests
             var registry = new FakeRegistry();
             CompositeToolRegistrar.RegisterAll(registry, typeof(StabilizeRestCompositeTool).Assembly);
 
-            Assert.Contains("actions.stabilize_rest", registry.RegisteredIds);
+            Assert.Contains("actions_stabilize_rest", registry.RegisteredIds);
         }
 
         [Fact]
@@ -44,10 +44,10 @@ namespace RimMind.Actions.Tests
             CompositeToolRegistrar.RegisterAll(registry, typeof(StabilizeRestCompositeTool).Assembly);
 
             Assert.DoesNotContain(registry.RegisteredHandlers, h => h.GetType().IsAbstract);
-            Assert.Contains("actions.stabilize_rest", registry.RegisteredIds);
-            Assert.Contains("actions.emergency_flee", registry.RegisteredIds);
-            Assert.Contains("actions.eat_and_recreation", registry.RegisteredIds);
-            Assert.Contains("actions.triage_patient", registry.RegisteredIds);
+            Assert.Contains("actions_stabilize_rest", registry.RegisteredIds);
+            Assert.Contains("actions_emergency_flee", registry.RegisteredIds);
+            Assert.Contains("actions_eat_and_recreation", registry.RegisteredIds);
+            Assert.Contains("actions_triage_patient", registry.RegisteredIds);
         }
 
         [Fact]
@@ -59,7 +59,7 @@ namespace RimMind.Actions.Tests
             CompositeToolRegistrar.RegisterAll(registry, typeof(BadCompositeToolNoCtor).Assembly);
 
             // Valid tool should still be registered
-            Assert.Contains("actions.stabilize_rest", registry.RegisteredIds);
+            Assert.Contains("actions_stabilize_rest", registry.RegisteredIds);
             // Bad tool should NOT be registered
             Assert.DoesNotContain("test.bad_no_ctor", registry.RegisteredIds);
         }
@@ -80,12 +80,12 @@ namespace RimMind.Actions.Tests
             Verse.Log.Messages.Clear();
             var registry = new FakeRegistry();
             // RegisterAll scans the test assembly which contains all 12 production composite tools
-            // plus DuplicateIdCompositeTool — which duplicates Id "actions.stabilize_rest".
+            // plus DuplicateIdCompositeTool — which duplicates Id "actions_stabilize_rest".
             CompositeToolRegistrar.RegisterAll(registry, typeof(DuplicateIdCompositeTool).Assembly);
 
             Assert.Equal(12, registry.RegisteredHandlers.Count);
             Assert.Contains("actions_inspect_map_view", registry.RegisteredIds);
-            Assert.Contains(Verse.Log.Messages, m => m.Contains("duplicate Id") && m.Contains("actions.stabilize_rest"));
+            Assert.Contains(Verse.Log.Messages, m => m.Contains("duplicate Id") && m.Contains("actions_stabilize_rest"));
         }
 
         private sealed class FakeRegistry : IToolRegistry
@@ -139,7 +139,7 @@ namespace RimMind.Actions.Tests
     /// </summary>
     public sealed class DuplicateIdCompositeTool : CompositeToolCallBase
     {
-        public override string Id => "actions.stabilize_rest";
+        public override string Id => "actions_stabilize_rest";
         public override ToolDefinition Definition => new ToolDefinition { Id = Id };
         public override IReadOnlyList<string> RequiredToolIds => Array.Empty<string>();
         public override Task<Result<ToolResult, RimMindError>> ExecuteAsync(ToolCallArgs args, CancellationToken ct) =>

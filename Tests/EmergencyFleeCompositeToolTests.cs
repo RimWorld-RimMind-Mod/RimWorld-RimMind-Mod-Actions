@@ -35,7 +35,7 @@ namespace RimMind.Actions.Tests
                 new ToolCallArgs
                 {
                     ToolCallId = "parent-1",
-                    ToolName = "actions.emergency_flee",
+                    ToolName = "actions_emergency_flee",
                     ArgumentsJson = "{\"pawn_id\":\"not_an_int\"}"
                 },
                 CancellationToken.None);
@@ -63,7 +63,7 @@ namespace RimMind.Actions.Tests
                 new ToolCallArgs
                 {
                     ToolCallId = "parent-2",
-                    ToolName = "actions.emergency_flee",
+                    ToolName = "actions_emergency_flee",
                     ArgumentsJson = "{\"pawn_id\":42,\"danger_level\":\"Extreme\"}"
                 },
                 CancellationToken.None);
@@ -79,7 +79,7 @@ namespace RimMind.Actions.Tests
         public void Definition_And_RequiredToolIds_AreAccurate()
         {
             var tool = new EmergencyFleeCompositeTool();
-            Assert.Equal("actions.emergency_flee", tool.Id);
+            Assert.Equal("actions_emergency_flee", tool.Id);
             Assert.Equal("composite", tool.Definition.Category);
             Assert.Contains("pawn.job.set", tool.RequiredToolIds);
             Assert.Contains("pawn.draft.toggle", tool.RequiredToolIds);

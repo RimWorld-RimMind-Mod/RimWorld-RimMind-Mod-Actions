@@ -51,7 +51,7 @@ namespace RimMind.Actions.Policies
         {
             if (requiredWood > 0)
             {
-                int minNeededWood = Math.Max(MinWoodReserve, requiredWood);
+                long minNeededWood = (long)MinWoodReserve + requiredWood;
                 if (availableWood < minNeededWood)
                 {
                     return Result<Unit, RimMindError>.Err(
@@ -66,7 +66,7 @@ namespace RimMind.Actions.Policies
 
             if (requiredSteel > 0)
             {
-                int minNeededSteel = Math.Max(MinSteelReserve, requiredSteel);
+                long minNeededSteel = (long)MinSteelReserve + requiredSteel;
                 if (availableSteel < minNeededSteel)
                 {
                     return Result<Unit, RimMindError>.Err(

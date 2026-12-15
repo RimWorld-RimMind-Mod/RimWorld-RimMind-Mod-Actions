@@ -34,7 +34,7 @@ namespace RimMind.Actions.Tests
                 new ToolCallArgs
                 {
                     ToolCallId = "parent-eat-1",
-                    ToolName = "actions.eat_and_recreation",
+                    ToolName = "actions_eat_and_recreation",
                     ArgumentsJson = "{}"
                 },
                 CancellationToken.None);
@@ -59,7 +59,7 @@ namespace RimMind.Actions.Tests
                 new ToolCallArgs
                 {
                     ToolCallId = "parent-eat-2",
-                    ToolName = "actions.eat_and_recreation",
+                    ToolName = "actions_eat_and_recreation",
                     ArgumentsJson = "{\"pawn_id\":100,\"priority\":\"High\"}"
                 },
                 CancellationToken.None);
@@ -87,7 +87,7 @@ namespace RimMind.Actions.Tests
                 new ToolCallArgs
                 {
                     ToolCallId = "parent-eat-mode",
-                    ToolName = "actions.eat_and_recreation",
+                    ToolName = "actions_eat_and_recreation",
                     ArgumentsJson = $"{{\"pawn_id\":100,\"mode\":\"{mode}\",\"reason\":\"localized-text\"}}"
                 },
                 CancellationToken.None);
@@ -102,7 +102,7 @@ namespace RimMind.Actions.Tests
         public void Definition_And_RequiredToolIds_AreAccurate()
         {
             var tool = new EatAndRecreationCompositeTool();
-            Assert.Equal("actions.eat_and_recreation", tool.Id);
+            Assert.Equal("actions_eat_and_recreation", tool.Id);
             Assert.Equal("composite", tool.Definition.Category);
             Assert.Contains("pawn.job.set", tool.RequiredToolIds);
             Assert.DoesNotContain("pawn.thought.add", tool.RequiredToolIds);

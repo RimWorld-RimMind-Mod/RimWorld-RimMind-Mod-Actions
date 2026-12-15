@@ -30,7 +30,7 @@ namespace RimMind.Actions.Tests
         public void StabilizeRest_Declares_Atomic_Tool_Dependencies()
         {
             var tool = new StabilizeRestCompositeTool();
-            Assert.Equal("actions.stabilize_rest", tool.Id);
+            Assert.Equal("actions_stabilize_rest", tool.Id);
             Assert.Contains("pawn.draft.toggle", tool.RequiredToolIds);
             Assert.Contains("pawn.job.set", tool.RequiredToolIds);
         }

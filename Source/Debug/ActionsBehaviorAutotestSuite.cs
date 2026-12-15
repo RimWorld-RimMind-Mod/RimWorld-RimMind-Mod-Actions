@@ -31,25 +31,25 @@ namespace RimMind.Actions.Debug
             context.Assert(registry != null, "Tool registry is accessible from RimMindAPI.ToolSet.Registry");
             if (registry == null) return;
 
-            var tool = registry.FindById("actions.stabilize_rest");
-            context.Assert(tool != null, "actions.stabilize_rest composite tool is registered in Core registry");
+            var tool = registry.FindById("actions_stabilize_rest");
+            context.Assert(tool != null, "actions_stabilize_rest composite tool is registered in Core registry");
 
-            var fleeTool = registry.FindById("actions.emergency_flee");
-            context.Assert(fleeTool != null, "actions.emergency_flee composite tool is registered in Core registry");
+            var fleeTool = registry.FindById("actions_emergency_flee");
+            context.Assert(fleeTool != null, "actions_emergency_flee composite tool is registered in Core registry");
 
-            var eatTool = registry.FindById("actions.eat_and_recreation");
-            context.Assert(eatTool != null, "actions.eat_and_recreation composite tool is registered in Core registry");
+            var eatTool = registry.FindById("actions_eat_and_recreation");
+            context.Assert(eatTool != null, "actions_eat_and_recreation composite tool is registered in Core registry");
 
-            var triageTool = registry.FindById("actions.triage_patient");
-            context.Assert(triageTool != null, "actions.triage_patient composite tool is registered in Core registry");
+            var triageTool = registry.FindById("actions_triage_patient");
+            context.Assert(triageTool != null, "actions_triage_patient composite tool is registered in Core registry");
 
             if (tool == null) return;
 
             // 2. Validate Tool Definition Schemas
             context.Assert(tool.Definition.Category == "composite", "Tool definition category is 'composite'");
-            context.Assert(fleeTool != null && fleeTool.Definition.Category == "composite", "actions.emergency_flee category is 'composite'");
-            context.Assert(eatTool != null && eatTool.Definition.Category == "composite", "actions.eat_and_recreation category is 'composite'");
-            context.Assert(triageTool != null && triageTool.Definition.Category == "composite", "actions.triage_patient category is 'composite'");
+            context.Assert(fleeTool != null && fleeTool.Definition.Category == "composite", "actions_emergency_flee category is 'composite'");
+            context.Assert(eatTool != null && eatTool.Definition.Category == "composite", "actions_eat_and_recreation category is 'composite'");
+            context.Assert(triageTool != null && triageTool.Definition.Category == "composite", "actions_triage_patient category is 'composite'");
 
             // 3. Test In-Game Execution on Colonist (if available)
             Pawn? pawn = context.ActiveColonist;
@@ -62,18 +62,18 @@ namespace RimMind.Actions.Debug
                     var args = new ToolCallArgs
                     {
                         ToolCallId = "autotest_actions_1",
-                        ToolName = "actions.stabilize_rest",
+                        ToolName = "actions_stabilize_rest",
                         ArgumentsJson = $"{{\"pawn_id\":{pawn.thingIDNumber}}}",
                         TraceId = "autotest_actions_trace"
                     };
 
                     var result = tool.ExecuteAsync(args, CancellationToken.None).GetAwaiter().GetResult();
-                    context.Assert(result.IsOk, $"actions.stabilize_rest returned Ok result (Content: {result.Value?.Content})");
+                    context.Assert(result.IsOk, $"actions_stabilize_rest returned Ok result (Content: {result.Value?.Content})");
                     context.Assert(!pawn.Drafted, "Pawn is confirmed undrafted after stabilize_rest");
                 }
                 catch (Exception ex)
                 {
-                    context.Assert(false, $"actions.stabilize_rest execution threw unexpected exception: {ex.Message}");
+                    context.Assert(false, $"actions_stabilize_rest execution threw unexpected exception: {ex.Message}");
                 }
                 finally
                 {
@@ -106,7 +106,7 @@ namespace RimMind.Actions.Debug
                 var invalidArgs = new ToolCallArgs
                 {
                     ToolCallId = "autotest_actions_boundary",
-                    ToolName = "actions.stabilize_rest",
+                    ToolName = "actions_stabilize_rest",
                     ArgumentsJson = "{\"pawn_id\":-9999}",
                     TraceId = "autotest_boundary"
                 };

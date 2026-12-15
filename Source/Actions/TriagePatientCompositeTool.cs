@@ -13,7 +13,7 @@ namespace RimMind.Actions.Actions
     /// </summary>
     public sealed class TriagePatientCompositeTool : CompositeToolCallBase
     {
-        public override string Id => "actions.triage_patient";
+        public override string Id => "actions_triage_patient";
 
         private static readonly string[] RequiredTools = new[]
         {
@@ -23,7 +23,7 @@ namespace RimMind.Actions.Actions
         private static readonly string[] Aliases = new[]
         {
             "triage_patient",
-            "actions_triage_patient"
+            "actions.triage_patient"
         };
 
         private static readonly string[] SummaryKeys = new[]

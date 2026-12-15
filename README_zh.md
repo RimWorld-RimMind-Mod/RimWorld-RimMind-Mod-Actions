@@ -8,7 +8,7 @@
 <p>
   <a href="https://rimworldgame.com/"><img src="https://img.shields.io/badge/RimWorld-1.6%20%7C%201.7-brightgreen.svg" alt="RimWorld 1.6 | 1.7"></a>
   <a href="https://github.com/RimWorld-RimMind-Mod/RimWorld-RimMind-Mod-Core"><img src="https://img.shields.io/badge/核心依赖-RimMind--Core-blue.svg" alt="依赖: RimMind-Core"></a>
-  <a href="#"><img src="https://img.shields.io/badge/单元测试-93%2B%20通过-success.svg" alt="单元测试"></a>
+  <a href="#"><img src="https://img.shields.io/badge/单元测试-通过-success.svg" alt="单元测试"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/开源协议-MIT-yellow.svg" alt="License: MIT"></a>
 </p>
 
@@ -24,7 +24,7 @@
 
 ### 核心特性
 - **12 大内置组合工具**：
-  - **生存与战地急救**：`actions.stabilize_rest`、`actions.emergency_flee`、`actions.eat_and_recreation`、`actions.triage_patient`、`actions_manage_equipment`
+  - **生存与战地急救**：`actions_stabilize_rest`、`actions_emergency_flee`、`actions_eat_and_recreation`、`actions_triage_patient`、`actions_manage_equipment`
   - **建筑施工与空间查询**：`actions_place_blueprint`、`actions_plan_room_project`、`actions_query_buildable_structures`、`actions_inspect_map_view`
   - **生产、区域与资源标记**：`actions_designate_resources`、`actions_add_worktable_bill`、`actions_manage_zone`
 - **`ConstructionIntentChainer` 与空间选址求解器**：通过 `ColonySpatialClusterSolver` 综合评估房间拓扑、同类聚簇与交互格，再借由 `RimMindAPI.Agent.StartIntentSession` 挂接 `Blueprint_Build` -> `Frame` 连续运料与施工租约。
