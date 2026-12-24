@@ -41,6 +41,7 @@ namespace RimMind.Actions.Tests
             var source = ReadActionsSource("RimMindActionsMod.cs");
             Assert.Contains("RegisterCompositeTools", source);
             Assert.Contains("CompositeToolRegistrar.RegisterAll", source);
+            Assert.Contains("ConfigurePermissionChecker(ActionPermissionGuard.CheckPermission)", source);
         }
     }
 }
@@ -62,7 +63,8 @@ namespace RimMind.Presentation.Api
 
     public static class RimMindPawnLookup
     {
-        public static Verse.Pawn? FindPawnByNumber(int pawnId) => null;
+        public static Verse.Pawn? FindPawnByNumber(int pawnId)
+            => pawnId > 0 ? new Verse.Pawn { thingIDNumber = pawnId } : null;
         public static bool IsActiveSpawnedColonist(Verse.Pawn? pawn) => pawn != null;
     }
 }

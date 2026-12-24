@@ -109,28 +109,25 @@ namespace RimMind.Actions.Tests
             var job = new RecordingHandler("pawn.job.set", ToolResult.Ok("ok"));
             registry.Register(job);
             RimMindAPI.Tools = registry;
-            CompositeToolCallBase.TestColonistGuard = (id, _, _) => id == 12
-                ? Result<RimMind.Domain.Common.Unit, RimMindError>.Err(new RimMindError(RimMindErrorCode.MechanismInvalidAction, "doctor_id 12 is not an active spawned colonist"))
-                : Result<RimMind.Domain.Common.Unit, RimMindError>.Ok(RimMind.Domain.Common.Unit.Value);
-            try
+            var tool = new TriagePatientCompositeTool
             {
-                var result = await new TriagePatientCompositeTool().ExecuteAsync(
-                    new ToolCallArgs
-                    {
-                        ToolCallId = "parent-triage-guard",
-                        ToolName = "actions_triage_patient",
-                        ArgumentsJson = "{\"patient_id\":55,\"doctor_id\":12}"
-                    },
-                    CancellationToken.None);
+                ColonistGuard = (id, _, _, _) => id == 12
+                    ? Result<RimMind.Domain.Common.Unit, RimMindError>.Err(new RimMindError(RimMindErrorCode.MechanismInvalidAction, "doctor_id 12 is not an active spawned colonist"))
+                    : Result<RimMind.Domain.Common.Unit, RimMindError>.Ok(RimMind.Domain.Common.Unit.Value)
+            };
 
-                Assert.True(result.IsErr);
-                Assert.Contains("doctor_id 12", result.Error.Message);
-                Assert.Null(job.ReceivedArgs); // patient must not be ordered to rest either
-            }
-            finally
-            {
-                CompositeToolCallBase.TestColonistGuard = null;
-            }
+            var result = await tool.ExecuteAsync(
+                new ToolCallArgs
+                {
+                    ToolCallId = "parent-triage-guard",
+                    ToolName = "actions_triage_patient",
+                    ArgumentsJson = "{\"patient_id\":55,\"doctor_id\":12}"
+                },
+                CancellationToken.None);
+
+            Assert.True(result.IsErr);
+            Assert.Contains("doctor_id 12", result.Error.Message);
+            Assert.Null(job.ReceivedArgs); // patient must not be ordered to rest either
         }
 
         [Fact]

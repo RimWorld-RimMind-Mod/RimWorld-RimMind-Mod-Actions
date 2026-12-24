@@ -6,6 +6,8 @@ using Newtonsoft.Json.Linq;
 using RimMind.Actions.Actions;
 using RimMind.Application.Common.Interfaces.Tools;
 using RimMind.Application.Common.Models.Tools;
+using RimMind.Domain.Agent.Policies;
+using RimMind.Domain.Common;
 using RimMind.Domain.ValueObjects;
 using Xunit;
 
@@ -325,6 +327,73 @@ namespace RimMind.Actions.Tests
         }
 
         [Fact]
+        public void ColonistGuard_Is_Instance_Scoped_And_Enforces_MainThread_First()
+        {
+            var guarded = new TestCompositeToolCall(new Dictionary<string, IToolHandler>());
+            var unguarded = new TestCompositeToolCall(new Dictionary<string, IToolHandler>());
+            string? capturedArgKey = null;
+
+            guarded.ColonistGuard = (pawnId, domain, _, argKey) =>
+            {
+                capturedArgKey = argKey;
+                return Result<Unit, RimMindError>.Err(
+                    RimMindErrors.ToolPolicyDenied(guarded.Id, $"blocked:{pawnId}:{domain}"));
+            };
+
+            var args = new ToolCallArgs { ToolCallId = "g-1", ToolName = guarded.Id, TraceId = "trace-g1" };
+            try
+            {
+                Verse.UnityData.IsInMainThread = false;
+                var offThread = guarded.GuardColonistTargetForTest(7, AutonomyDomain.EmergencySurvival, args, "doctor_id");
+                Assert.True(offThread.IsErr);
+                Assert.Equal(RimMindErrorCode.ToolExecutionFailed, offThread.Error.Code);
+                Assert.Null(capturedArgKey);
+
+                Verse.UnityData.IsInMainThread = true;
+                var blocked = guarded.GuardColonistTargetForTest(7, AutonomyDomain.EmergencySurvival, args, "doctor_id");
+                Assert.True(blocked.IsErr);
+                Assert.Equal(RimMindErrorCode.ToolPolicyDenied, blocked.Error.Code);
+                Assert.Equal("doctor_id", capturedArgKey);
+
+                // Sibling instance remains unaffected by guarded.ColonistGuard
+                var siblingOk = unguarded.GuardColonistTargetForTest(7, AutonomyDomain.EmergencySurvival, args);
+                Assert.True(siblingOk.IsOk);
+            }
+            finally
+            {
+                Verse.UnityData.IsInMainThread = true;
+            }
+        }
+
+        [Fact]
+        public void PermissionChecker_Seam_Intercepts_Base_GuardColonistTarget_Without_ColonistGuard()
+        {
+            var tool = new TestCompositeToolCall(new Dictionary<string, IToolHandler>());
+            int? seenPawnId = null;
+            string? seenToolId = null;
+            AutonomyDomain? seenDomain = null;
+
+            tool.PermissionChecker = (pawn, toolId, domain, _) =>
+            {
+                seenPawnId = pawn?.thingIDNumber;
+                seenToolId = toolId;
+                seenDomain = domain;
+                return Result<Unit, RimMindError>.Err(RimMindErrors.ToolPolicyDenied(toolId, "approval required"));
+            };
+
+            var result = tool.GuardColonistTargetForTest(
+                42,
+                AutonomyDomain.BlueprintPlacement,
+                new ToolCallArgs { ToolCallId = "p-1", ToolName = tool.Id });
+
+            Assert.True(result.IsErr);
+            Assert.Equal(RimMindErrorCode.ToolPolicyDenied, result.Error.Code);
+            Assert.Equal(42, seenPawnId);
+            Assert.Equal("test_composite", seenToolId);
+            Assert.Equal(AutonomyDomain.BlueprintPlacement, seenDomain);
+        }
+
+        [Fact]
         public void Definition_And_RequiredToolIds_Are_Cached_Across_Repeated_Accesses()
         {
             var composite = new TestCompositeToolCall(new Dictionary<string, IToolHandler>());
@@ -388,6 +457,13 @@ namespace RimMind.Actions.Tests
                 => BuildStepSummary(steps);
 
             public bool AreRequiredToolsRegisteredForTest() => AreRequiredToolsRegistered();
+
+            public Result<Unit, RimMindError> GuardColonistTargetForTest(
+                int pawnId,
+                AutonomyDomain domain,
+                ToolCallArgs args,
+                string argumentKey = "pawn_id")
+                => GuardColonistTarget(pawnId, domain, args, argumentKey);
 
             protected override IToolHandler? FindTool(string toolId) =>
                 _handlers.TryGetValue(toolId, out var handler) ? handler : null;

@@ -1,5 +1,6 @@
 using System;
 using RimMind.Actions.Actions;
+using RimMind.Actions.Policies;
 using RimMind.Presentation;
 using RimMind.Presentation.Api;
 using Verse;
@@ -10,6 +11,7 @@ namespace RimMind.Actions
     {
         public RimMindActionsMod(ModContentPack content) : base(content)
         {
+            Actions.CompositeToolCallBase.ConfigurePermissionChecker(ActionPermissionGuard.CheckPermission);
             LongEventHandler.ExecuteWhenFinished(RegisterCompositeTools);
         }
 
