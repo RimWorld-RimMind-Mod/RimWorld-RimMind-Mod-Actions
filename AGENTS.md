@@ -1,6 +1,10 @@
 # AGENTS.md — RimMind-Actions
 
-组合工具（Composite ToolCall）编排层（跨模组规则见 `../AGENTS.md`）。将 `RimMind-Core` 原子机制与安全 Verse 操作封装为 12 个自描述的高层组合工具并注册到 Core `ToolRegistry`。
+组合工具（Composite ToolCall）编排层。将 `RimMind-Core` 原子机制与安全 Verse 操作封装为 12 个自描述的高层组合工具并注册到 Core `ToolRegistry`。
+
+## Upward workspace & decision gate
+
+- **跨仓/集成/发布前先向上核销父仓规则**：目录级规则加载止步于当前 `.git` 边界。执行跨模组集成、构建、契约调整或发布前，先运行 `git rev-parse --show-superproject-working-tree` 定位父仓根目录，并读取父仓的 `AGENTS.md` 与唯一决策总账 `docs/README.md`（若独立克隆且该命令返回空，则本文件即权威入口，本地编译/测试需将 `RimMind-Core` 置于相邻同级目录）。
 
 ## Start here
 
