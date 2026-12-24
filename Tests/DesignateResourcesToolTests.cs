@@ -73,7 +73,7 @@ namespace RimMind.Actions.Tests
 
                 Verse.UnityData.IsInMainThread = true;
                 AutonomyDomain? capturedDomain = null;
-                CompositeToolCallBase.TestColonistGuard = (_, domain, _) =>
+                tool.ColonistGuard = (_, domain, _, _) =>
                 {
                     capturedDomain = domain;
                     return Result<Unit, RimMindError>.Err(RimMindErrors.ToolPolicyDenied(tool.Id, "denied"));
@@ -93,7 +93,6 @@ namespace RimMind.Actions.Tests
             finally
             {
                 Verse.UnityData.IsInMainThread = true;
-                CompositeToolCallBase.TestColonistGuard = null;
             }
         }
 

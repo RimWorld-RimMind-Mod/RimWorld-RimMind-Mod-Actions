@@ -55,7 +55,7 @@ namespace RimMind.Actions.Tests
 
                 Verse.UnityData.IsInMainThread = true;
                 AutonomyDomain? capturedDomain = null;
-                CompositeToolCallBase.TestColonistGuard = (_, domain, _) =>
+                tool.ColonistGuard = (_, domain, _, _) =>
                 {
                     capturedDomain = domain;
                     return Result<Unit, RimMindError>.Err(RimMindErrors.ToolPolicyDenied(tool.Id, "approval required"));
@@ -74,7 +74,7 @@ namespace RimMind.Actions.Tests
                 Assert.Equal(AutonomyDomain.BlueprintPlacement, capturedDomain);
                 Assert.Equal(RimMindErrorCode.ToolPolicyDenied, denied.Error.Code);
 
-                CompositeToolCallBase.TestColonistGuard = null;
+                tool.ColonistGuard = null;
                 var ok = await tool.ExecuteAsync(
                     new ToolCallArgs
                     {
@@ -90,7 +90,6 @@ namespace RimMind.Actions.Tests
             finally
             {
                 Verse.UnityData.IsInMainThread = true;
-                CompositeToolCallBase.TestColonistGuard = null;
             }
         }
     }

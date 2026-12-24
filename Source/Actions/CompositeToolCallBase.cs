@@ -10,6 +10,24 @@ using RimMind.Domain.ValueObjects;
 namespace RimMind.Actions.Actions
 {
     /// <summary>
+    /// Internal guard delegate for validating a colonist target and autonomy domain.
+    /// </summary>
+    internal delegate Result<Unit, RimMindError> ColonistTargetGuard(
+        int pawnId,
+        AutonomyDomain domain,
+        ToolCallArgs args,
+        string argumentKey);
+
+    /// <summary>
+    /// Internal permission-check delegate for enforcing colonist autonomy policies.
+    /// </summary>
+    internal delegate Result<Unit, RimMindError> ActionPermissionChecker(
+        Verse.Pawn? pawn,
+        string toolId,
+        AutonomyDomain domain,
+        ToolCallArgs? args);
+
+    /// <summary>
     /// Actions-module base class for composite ToolCalls.
     /// Inherits Core's <see cref="RimMind.Presentation.Api.CompositeToolCallBase"/>
     /// (<c>ExecuteTemplateAsync</c>, <c>ExecuteColonistToolAsync</c>, <c>ExecuteAtomicAsync</c>,
@@ -20,12 +38,26 @@ namespace RimMind.Actions.Actions
     {
         public const string ActionsOwnerModId = "RimMindActions";
 
+        private static ActionPermissionChecker? _defaultPermissionChecker;
+
         public override string OwnerModId => ActionsOwnerModId;
 
-#if RIMMIND_ACTIONS_TESTS
-        /// <summary>Test hook replacing the Verse-backed colonist target guard.</summary>
-        internal static Func<int, AutonomyDomain, ToolCallArgs, Result<Unit, RimMindError>>? TestColonistGuard;
-#endif
+        /// <summary>
+        /// Configures the module-wide autonomy permission checker (wired to localized
+        /// <c>ActionPermissionGuard.CheckPermission</c> during mod initialization).
+        /// </summary>
+        internal static void ConfigurePermissionChecker(ActionPermissionChecker? checker)
+            => _defaultPermissionChecker = checker;
+
+        /// <summary>
+        /// Optional per-instance colonist target guard seam overriding the default Verse-backed lookup.
+        /// </summary>
+        internal ColonistTargetGuard? ColonistGuard { get; set; }
+
+        /// <summary>
+        /// Optional per-instance permission checker seam overriding the module default.
+        /// </summary>
+        internal ActionPermissionChecker? PermissionChecker { get; set; }
 
         protected override Result<Unit, RimMindError> GuardColonistTarget(
             int pawnId,
@@ -33,14 +65,15 @@ namespace RimMind.Actions.Actions
             ToolCallArgs args,
             string argumentKey = "pawn_id")
         {
-#if RIMMIND_ACTIONS_TESTS
-            var threadGuard = EnsureMainThread(args);
-            if (threadGuard.IsErr)
-                return threadGuard;
-            return TestColonistGuard?.Invoke(pawnId, domain, args) ?? Result<Unit, RimMindError>.Ok(Unit.Value);
-#else
+            if (ColonistGuard != null)
+            {
+                var threadGuard = EnsureMainThread(args);
+                if (threadGuard.IsErr)
+                    return threadGuard;
+                return ColonistGuard(pawnId, domain, args, argumentKey);
+            }
+
             return base.GuardColonistTarget(pawnId, domain, args, argumentKey);
-#endif
         }
 
         protected override Result<Unit, RimMindError> CheckPermission(
@@ -48,11 +81,11 @@ namespace RimMind.Actions.Actions
             AutonomyDomain domain,
             ToolCallArgs? args)
         {
-#if RIMMIND_ACTIONS_TESTS
-            return Result<Unit, RimMindError>.Ok(Unit.Value);
-#else
-            return RimMind.Actions.Policies.ActionPermissionGuard.CheckPermission(pawn, Id, domain, args);
-#endif
+            var checker = PermissionChecker ?? _defaultPermissionChecker;
+            if (checker != null)
+                return checker(pawn, Id, domain, args);
+
+            return base.CheckPermission(pawn, domain, args);
         }
 
         /// <summary>

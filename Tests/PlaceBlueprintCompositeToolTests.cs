@@ -164,7 +164,7 @@ namespace RimMind.Actions.Tests
                 Assert.Equal("trace-bp-thread", offThread.Error.TraceId);
 
                 Verse.UnityData.IsInMainThread = true;
-                CompositeToolCallBase.TestColonistGuard = (_, domain, _) =>
+                tool.ColonistGuard = (_, domain, _, _) =>
                     Result<Unit, RimMindError>.Err(RimMindErrors.ToolPolicyDenied(tool.Id, $"denied:{domain}"));
 
                 var denied = await tool.ExecuteAsync(
@@ -183,7 +183,6 @@ namespace RimMind.Actions.Tests
             finally
             {
                 Verse.UnityData.IsInMainThread = true;
-                CompositeToolCallBase.TestColonistGuard = null;
             }
         }
 
